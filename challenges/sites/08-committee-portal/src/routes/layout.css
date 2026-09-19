@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+/* This site fictionalizes techincalcommittee-main (the real "Ridgeline
+   Valley"-style multi-club committee app whose auth/token bugs #5, #6
+   and #8 reproduce) — so its actual theme comes from there too, not a
+   generic reskin. Palette, fonts and the .chip/.btn primitives below
+   are ported verbatim from techincalcommittee-main/src/index.css
+   (its own "Cinematic design language" block, lines ~27-166), which
+   that project's own comments trace back to a Fight Club fan tribute's
+   boot-terminal/redacted-file aesthetic. `--hunt-*` names are kept so
+   HuntFlagForm and the existing pages don't need touching — only their
+   values change. */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;700&family=Share+Tech+Mono&family=Special+Elite&display=swap');
+
+:root {
+  --ink: #0a0a0b;
+  --ink-2: #101013;
+  --ink-3: #18181c;
+  --soap: #ece7da;
+  --ash: #8b887f;
+  --ash-d: #56544d;
+  --blood: #c8232a;
+  --blood-d: #7c1318;
+  --teal: #7cc6bc;
+  --teal-d: #3f8f86;
+
+  --disp-c: 'Anton', Impact, sans-serif;
+  --mono-c: 'Share Tech Mono', 'Courier New', monospace;
+  --body-c: 'Oswald', 'Helvetica Neue', Arial, sans-serif;
+
+  --hunt-bg: var(--ink);
+  --hunt-fg: var(--soap);
+  --hunt-muted: var(--ash);
+  --hunt-panel: var(--ink-2);
+  --hunt-border: var(--ash-d);
+  --hunt-input-bg: var(--ink-3);
+  --hunt-accent: var(--teal);
+  --hunt-accent-fg: var(--ink);
+  --hunt-success: var(--blood-d);
+  --hunt-danger: #e8434a;
+}
+
+body {
+  background: var(--hunt-bg);
+  color: var(--hunt-fg);
+  font-family: var(--body-c);
+  font-weight: 300;
+}
+
+/* ── ported verbatim from techincalcommittee-main/src/index.css ── */
+.chip {
+  display: inline-block;
+  font-family: var(--mono-c);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--ash);
+  border: 1px solid var(--ash-d);
+  padding: 0.3rem 0.65rem;
+}
+.chip--accent {
+  color: var(--teal);
+  border-color: var(--teal);
+}
+.btn {
+  display: inline-block;
+  font-family: var(--disp-c);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  padding: 0.85rem 1.8rem;
+  background: var(--ink-3);
+  color: var(--soap);
+  border: 1px solid var(--ash-d);
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+  transition: color 0.18s ease, border-color 0.18s ease, transform 0.08s ease;
+}
+.btn:hover {
+  color: var(--teal);
+  border-color: var(--teal);
+}
+.btn:active {
+  transform: scale(0.97) translateY(1px);
+}
+.btn-acc {
+  background: var(--teal);
+  color: var(--ink);
+  border-color: var(--teal);
+}
+.btn-acc:hover {
+  color: var(--ink);
+  filter: brightness(1.12);
+}

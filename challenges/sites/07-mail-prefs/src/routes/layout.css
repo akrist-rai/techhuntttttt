@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+/* Google Fonts are loaded via <link> in +layout.svelte's <svelte:head> —
+   an @import here would need to precede `@import 'tailwindcss'` above to
+   avoid a build-time CSS ordering warning, and that import is required to
+   stay at the top of this file. */
+
+:root {
+  --hunt-bg: #f7ecd9;
+  --hunt-fg: #3a2a1d;
+  --hunt-muted: #8a6f57;
+  --hunt-panel: #fffaf0;
+  --hunt-border: #e6cfa8;
+  --hunt-input-bg: #fdf3e0;
+  --hunt-accent: #c1552c;
+  --hunt-accent-fg: #fff7ec;
+  --hunt-success: #6f7d3c;
+  --hunt-danger: #ac3c30;
+
+  /* extra tokens local to this theme's decoration, layered on top of the
+     required contract above — not part of it, just house style */
+  --hunt-amber: #e0982c;
+  --hunt-tape: #f2e2c4;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(224, 152, 44, 0.16), transparent 45%),
+    radial-gradient(circle at 88% 92%, rgba(193, 85, 44, 0.14), transparent 40%),
+    var(--hunt-bg);
+  color: var(--hunt-fg);
+  font-family: 'Space Mono', ui-monospace, monospace;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+/* subtle grain/paper texture so the warm flat colors don't look too clean */
+.paper-grain {
+  position: relative;
+  isolation: isolate;
+}
+.paper-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  z-index: -1;
+  background-image: radial-gradient(circle, #000 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+@keyframes bar-bounce {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.wave-bar {
+  animation: bar-bounce 1.1s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-bar {
+    animation: none;
+  }
+}
+
+@keyframes blink-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.on-air-dot {
+  animation: blink-dot 1.6s ease-in-out infinite;
+}

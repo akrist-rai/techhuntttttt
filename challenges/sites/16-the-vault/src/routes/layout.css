@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root {
+  --hunt-bg: #12100e;
+  --hunt-fg: #ddd6c8;
+  --hunt-muted: #8a8272;
+  --hunt-panel: #1c1a16;
+  --hunt-panel-alt: #16140f;
+  --hunt-border: #3a3629;
+  --hunt-input-bg: #1c1a16;
+  --hunt-accent: #c9a24a;
+  --hunt-accent-fg: #201c14;
+  --hunt-success: #8fd19e;
+  --hunt-danger: #e08a8a;
+  --hunt-mono: 'Share Tech Mono', 'Courier New', monospace;
+}
+
+body {
+  background: var(--hunt-bg);
+  color: var(--hunt-fg);
+  font-family: var(--hunt-mono);
+}
+
+/*
+ * Persistent terminal chrome: faint CRT scanlines + a monitor bezel
+ * around the whole page, so the atmosphere the BootTerminal opens with
+ * doesn't just vanish once boot finishes. Both are fixed, non-interactive
+ * (pointer-events: none) and sit below Ambient's grain/vignette (z-index
+ * 9000+) and BootTerminal (9800), same layering convention those use.
+ */
+.vault-scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.16) 0px,
+    rgba(0, 0, 0, 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.3;
+}
+
+.vault-bezel {
+  position: fixed;
+  inset: 8px;
+  z-index: 31;
+  pointer-events: none;
+  border: 1px solid rgba(201, 162, 74, 0.16);
+  border-radius: 16px;
+}
+
+@media (max-width: 640px) {
+  .vault-bezel {
+    inset: 3px;
+    border-radius: 10px;
+  }
+}

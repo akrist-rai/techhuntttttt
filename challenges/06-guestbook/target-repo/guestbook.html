@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head><title>guestbook</title></head>
+<body>
+  <h1>sign my guestbook</h1>
+  <form id="f">
+    <input id="name" placeholder="name" />
+    <input id="msg" placeholder="message" />
+    <button type="submit">sign</button>
+  </form>
+  <div id="entries"></div>
+
+  <script>
+    // The bug: entries are rendered with innerHTML, no escaping. Anyone
+    // who signs the guestbook can run arbitrary script for every
+    // visitor who loads this page afterward — classic stored XSS.
+    const entries = JSON.parse(localStorage.getItem("entries") || "[]");
+
+    function render() {
+      const el = document.getElementById("entries");
+      el.innerHTML = entries
+        .map((e) => `<p><b>${e.name}</b>: ${e.msg}</p>`)
+        .join("");
+    }
+
+    document.getElementById("f").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const name = document.getElementById("name").value;
+      const msg = document.getElementById("msg").value;
+      entries.push({ name, msg });
+      localStorage.setItem("entries", JSON.stringify(entries));
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

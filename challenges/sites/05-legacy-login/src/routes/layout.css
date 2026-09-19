@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+
+:root {
+  --hunt-bg: #080c15;
+  --hunt-fg: #eef1f7;
+  --hunt-muted: #8791a6;
+  --hunt-panel: #0e1626;
+  --hunt-border: #223148;
+  --hunt-input-bg: #0a0f1a;
+  --hunt-accent: #cda44d;
+  --hunt-accent-fg: #15100a;
+  --hunt-success: #5fb488;
+  --hunt-danger: #d97a72;
+}
+
+body {
+  background:
+    radial-gradient(circle at 18% -10%, rgba(205, 164, 77, 0.08), transparent 42%),
+    radial-gradient(circle at 100% 0%, rgba(34, 49, 72, 0.55), transparent 55%),
+    var(--hunt-bg);
+  color: var(--hunt-fg);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}

@@ -1,0 +1,27 @@
+name: social-engineering-101
+author: akrist
+description: |-
+  Find the account this photo came from.
+
+  {{ link }}
+
+value: 50
+
+flag: flag{pechkas_tatil}
+
+containers:
+  app:
+    build: .
+    replicas: 1
+    ports:
+      - 80
+    resources:
+      limits:
+        memory: 200Mi
+      requests:
+        memory: 64Mi
+
+expose:
+  app:
+    - target: 80
+      http: social-engineering-101

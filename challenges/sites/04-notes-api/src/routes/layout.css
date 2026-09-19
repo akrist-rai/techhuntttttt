@@ -1,0 +1,387 @@
+@import 'tailwindcss';
+
+/* GreenLeaf Notes — bespoke "calm productivity SaaS" identity.
+   Fraunces (a soft editorial serif) carries display type, the way
+   Craft/Notion-adjacent marketing sites lean serif for warmth; Inter
+   carries body copy for a crisp, small-team-engineering read. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,480;0,9..144,560;0,9..144,650;1,9..144,480&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* required HuntFlagForm contract — values are free, names are not */
+  --hunt-bg: #f6f3e9;
+  --hunt-fg: #1f2a20;
+  --hunt-muted: #667263;
+  --hunt-panel: #fffdf7;
+  --hunt-border: #ded5c0;
+  --hunt-input-bg: #f6f3e9;
+  --hunt-accent: #2c5f39;
+  --hunt-accent-fg: #fbfaf3;
+  --hunt-success: #1f4c29;
+  --hunt-danger: #a3453e;
+
+  /* extended palette, local to this site's bespoke look */
+  --gl-accent-2: #7c9463;
+  --gl-accent-soft: #e6ead8;
+  --gl-accent-soft-2: #d9e2c6;
+  --gl-ink-soft: rgba(31, 42, 32, 0.66);
+  --gl-shadow: rgba(31, 42, 32, 0.14);
+  --gl-shadow-lg: rgba(31, 42, 32, 0.22);
+  --gl-paper-edge: rgba(31, 42, 32, 0.08);
+
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--hunt-bg);
+  background-image: radial-gradient(circle at 1px 1px, rgba(44, 95, 57, 0.16) 1px, transparent 0);
+  background-size: 26px 26px;
+  color: var(--hunt-fg);
+  font-family: var(--font-body);
+  position: relative;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+/* subtle paper-grain overlay, generated inline (no raster asset) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── type helpers ───────────────────────────────────────────── */
+
+.gl-display {
+  font-family: var(--font-display);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.gl-display em {
+  font-style: italic;
+  font-weight: 480;
+  color: var(--hunt-accent);
+}
+
+.gl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--hunt-accent);
+}
+
+.gl-eyebrow::before {
+  content: '';
+  width: 1.35rem;
+  height: 2px;
+  background: var(--hunt-accent);
+  border-radius: 2px;
+}
+
+/* ── nav ────────────────────────────────────────────────────── */
+
+.gl-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--hunt-bg) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hunt-border);
+}
+
+.gl-wordmark {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.gl-logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  background: linear-gradient(155deg, var(--hunt-accent), var(--gl-accent-2));
+  color: var(--hunt-accent-fg);
+  box-shadow: 0 2px 6px var(--gl-shadow);
+}
+
+.gl-navlink {
+  position: relative;
+  color: var(--gl-ink-soft);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.gl-navlink:hover {
+  color: var(--hunt-fg);
+}
+
+/* ── buttons & badges ──────────────────────────────────────── */
+
+.gl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--gl-accent-soft);
+  border: 1px solid var(--gl-accent-soft-2);
+  color: var(--hunt-success);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.gl-badge-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--hunt-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hunt-accent) 22%, transparent);
+}
+
+.gl-btn-primary,
+.gl-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.65rem;
+  padding: 0.7rem 1.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.gl-btn-primary {
+  background: var(--hunt-accent);
+  color: var(--hunt-accent-fg);
+  box-shadow: 0 1px 2px var(--gl-shadow), 0 8px 20px -10px var(--gl-shadow-lg);
+}
+
+.gl-btn-primary:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 2px 4px var(--gl-shadow), 0 14px 26px -10px var(--gl-shadow-lg);
+}
+
+.gl-btn-primary:active {
+  transform: translateY(0);
+}
+
+.gl-btn-secondary {
+  background: transparent;
+  color: var(--hunt-fg);
+  border-color: var(--hunt-border);
+}
+
+.gl-btn-secondary:hover {
+  border-color: var(--hunt-accent);
+  color: var(--hunt-accent);
+  transform: translateY(-1.5px);
+}
+
+.gl-btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+}
+
+/* ── cards / panels ────────────────────────────────────────── */
+
+.gl-card {
+  background: var(--hunt-panel);
+  border: 1px solid var(--hunt-border);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px var(--gl-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.gl-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px -18px var(--gl-shadow-lg);
+  border-color: var(--gl-accent-soft-2);
+}
+
+.gl-feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: var(--gl-accent-soft);
+  color: var(--hunt-success);
+}
+
+.gl-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 1.1rem;
+  color: var(--hunt-accent-fg);
+  background: linear-gradient(155deg, var(--hunt-accent), var(--gl-accent-2));
+  box-shadow: 0 4px 10px var(--gl-shadow);
+}
+
+/* ── hero visual: photo card + floating note mockups ─────────── */
+
+.gl-hero-visual {
+  position: relative;
+}
+
+.gl-photo-card {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  border: 1px solid var(--hunt-border);
+  background: var(--hunt-panel);
+  box-shadow: 0 24px 48px -24px var(--gl-shadow-lg);
+  transform: rotate(-1.4deg);
+}
+
+.gl-sticky-note {
+  position: absolute;
+  z-index: 1;
+  width: 9.5rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 0.75rem;
+  background: var(--hunt-panel);
+  border: 1px solid var(--hunt-border);
+  box-shadow: 0 14px 26px -14px var(--gl-shadow-lg);
+}
+
+.gl-sticky-note--a {
+  top: -1.5rem;
+  right: -1rem;
+  transform: rotate(4deg);
+}
+
+.gl-sticky-note--b {
+  bottom: -1.75rem;
+  left: -1.5rem;
+  transform: rotate(-3deg);
+}
+
+.gl-sticky-note .gl-line {
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--gl-accent-soft-2);
+  margin-top: 0.4rem;
+}
+
+.gl-sticky-note .gl-line:first-child {
+  margin-top: 0;
+}
+
+/* ── waitlist footer panel ────────────────────────────────────── */
+
+.gl-waitlist-panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(165deg, var(--hunt-accent), #234a2c);
+  color: var(--hunt-accent-fg);
+  border: 1px solid color-mix(in srgb, var(--hunt-accent) 60%, black 10%);
+  box-shadow: 0 30px 60px -30px var(--gl-shadow-lg);
+}
+
+.gl-waitlist-panel::after {
+  content: '';
+  position: absolute;
+  inset: -40% -10% auto auto;
+  width: 22rem;
+  height: 22rem;
+  background: radial-gradient(circle, color-mix(in srgb, var(--gl-accent-2) 55%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+.gl-input {
+  border-radius: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--hunt-accent-fg) 30%, transparent);
+  background: color-mix(in srgb, var(--hunt-accent-fg) 12%, transparent);
+  color: var(--hunt-accent-fg);
+  padding: 0.7rem 1rem;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.gl-input::placeholder {
+  color: color-mix(in srgb, var(--hunt-accent-fg) 60%, transparent);
+}
+
+.gl-input:focus {
+  border-color: var(--hunt-accent-fg);
+  background: color-mix(in srgb, var(--hunt-accent-fg) 18%, transparent);
+}
+
+.gl-footer {
+  border-top: 1px solid var(--hunt-border);
+}
+
+/* ── motion ────────────────────────────────────────────────── */
+
+@keyframes gl-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gl-fade-up {
+  animation: gl-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gl-delay-1 { animation-delay: 0.08s; }
+.gl-delay-2 { animation-delay: 0.16s; }
+.gl-delay-3 { animation-delay: 0.24s; }
+.gl-delay-4 { animation-delay: 0.32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gl-fade-up {
+    animation: none;
+  }
+  .gl-card:hover,
+  .gl-btn-primary:hover,
+  .gl-btn-secondary:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,86 @@
+# Optional GH-Actions-delivered SSH shell for the-vault — the
+# alternate, live-terminal way to attempt the ret2win exploit, per the
+# architecture plan §4. NOT required to solve the challenge (the
+# upload-site RCE already hands over the binary for fully offline
+# exploitation — see README.md). This workflow is UNTESTED here: it
+# needs to live in its own real GitHub repo (kept separate from the hub
+# repo on purpose, to isolate blast radius) with Actions enabled and the
+# secrets below configured before it can run at all.
+#
+# Flow (matches the plan exactly):
+#   1. The hub calls `POST /repos/<org>/<this-repo>/actions/workflows/
+#      provision.yml/dispatches` with a short-TTL signed JWT as an input
+#      (tokenUse: "gh-dispatch") — never the player directly, so "no
+#      rules" stays scoped to the challenge targets, not this CI system.
+#   2. This job verifies that token against the hub, pulls the prebuilt
+#      image, runs it with a per-team flag derived via
+#      HMAC(TEAM_FLAG_SECRET, userId + questionId) as an env var, execs
+#      tmate, and posts the resulting connection string back to the hub.
+#   3. `timeout-minutes: 45` plus GitHub destroying the runner VM at job
+#      end is the entire teardown story — no organizer action needed.
+
+name: Provision vault SSH session
+on:
+  workflow_dispatch:
+    inputs:
+      dispatch_token:
+        description: "Short-TTL JWT minted by the hub (tokenUse=gh-dispatch)"
+        required: true
+
+env:
+  HUB_ORIGIN: "https://play.techhunt2026.example"  # replace at deploy time
+
+jobs:
+  provision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Verify dispatch token against the hub
+        id: verify
+        run: |
+          resp=$(curl -sf -X POST "$HUB_ORIGIN/api/challenges/verify-dispatch" \
+            -H "Content-Type: application/json" \
+            -d "{\"token\":\"${{ inputs.dispatch_token }}\"}")
+          echo "user_id=$(echo "$resp" | jq -r .userId)" >> "$GITHUB_OUTPUT"
+          echo "question_id=$(echo "$resp" | jq -r .questionId)" >> "$GITHUB_OUTPUT"
+
+      - name: Pull prebuilt challenge image
+        run: docker pull ghcr.io/${{ github.repository_owner }}/techhunt2026-vault:latest
+
+      - name: Derive this team's flag
+        id: flag
+        run: |
+          flag=$(node -e "
+            const c = require('crypto');
+            const h = c.createHmac('sha256', process.env.TEAM_FLAG_SECRET)
+              .update('${{ steps.verify.outputs.user_id }}${{ steps.verify.outputs.question_id }}')
+              .digest('hex');
+            console.log('flag{' + h.slice(0, 24) + '}');
+          ")
+          echo "::add-mask::$flag"
+          echo "flag=$flag" >> "$GITHUB_OUTPUT"
+        env:
+          TEAM_FLAG_SECRET: ${{ secrets.TEAM_FLAG_SECRET }}
+
+      - name: Run challenge container
+        run: |
+          docker run -d --name vault-session \
+            -e TEAM_FLAG="${{ steps.flag.outputs.flag }}" \
+            ghcr.io/${{ github.repository_owner }}/techhunt2026-vault:latest \
+            sleep 2700
+
+      - name: Start tmate session
+        uses: mxschmitt/action-tmate@v3
+        with:
+          limit-access-to-actor: false
+          install-only: true
+
+      - name: Report the tmate connection string back to the hub
+        run: |
+          conn=$(cat /tmp/tmate.sock 2>/dev/null || echo "see runner logs above for the tmate ssh line")
+          curl -sf -X POST "$HUB_ORIGIN/api/challenges/session-ready" \
+            -H "Content-Type: application/json" \
+            -d "{\"userId\":\"${{ steps.verify.outputs.user_id }}\",\"questionId\":\"${{ steps.verify.outputs.question_id }}\",\"connection\":\"$conn\"}"
+
+      - name: Keep the runner (and tmate session) alive until timeout
+        run: sleep 2400

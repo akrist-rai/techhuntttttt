@@ -1,0 +1,12 @@
+{
+  "name": "techhunt2026-challenges",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "sites/*"
+  ],
+  "scripts": {
+    "deploy:all": "bash scripts/deploy-all.sh",
+    "dev": "echo 'cd into a site under sites/<slug> and run `bun run dev`'"
+  }
+}

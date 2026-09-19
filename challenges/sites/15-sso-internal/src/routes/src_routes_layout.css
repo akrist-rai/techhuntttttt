@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+
+/* Internal SSO console — restyled to sit alongside ClassifiedMemo.svelte's
+   noir "classified dossier" look (Special Elite / Share Tech Mono / Anton,
+   cream-on-ink with a blood-red accent). This file only supplies the
+   surrounding admin-console chrome; the memo's own <style> block is left
+   untouched and simply inherits these font-faces once they're loaded here.
+   `--hunt-*` names are kept so HuntFlagForm and +page.server.js don't need
+   touching — only their values change. */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Share+Tech+Mono&family=Special+Elite&display=swap');
+
+:root {
+  --ink: #0a0908;
+  --ink-2: #14120e;
+  --ink-3: #1c1a14;
+  --cream: #e8e1cf;
+  --ash: #8a8370;
+  --ash-d: #4a4536;
+  --blood: #c8232a;
+  --blood-d: #7c1318;
+  --declass-green: #2b6b4a;
+
+  --disp-font: 'Anton', Impact, sans-serif;
+  --mono-font: 'Share Tech Mono', 'Courier New', monospace;
+  --type-font: 'Special Elite', 'Courier New', monospace;
+
+  --hunt-bg: var(--ink);
+  --hunt-fg: var(--cream);
+  --hunt-muted: var(--ash);
+  --hunt-panel: var(--ink-2);
+  --hunt-border: var(--ash-d);
+  --hunt-input-bg: #050403;
+  --hunt-accent: var(--blood);
+  --hunt-accent-fg: var(--cream);
+  --hunt-success: var(--declass-green);
+  --hunt-danger: #e8434a;
+}
+
+body {
+  background-color: var(--hunt-bg);
+  background-image:
+    linear-gradient(rgba(232, 225, 207, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 225, 207, 0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+  color: var(--hunt-fg);
+  font-family: var(--mono-font);
+  min-height: 100%;
+}
+
+/* --- Retro CRT terminal layer ---------------------------------------
+   Fixed, pointer-events:none overlays rendered by +layout.svelte
+   (.crt-scanlines / .crt-vignette / .crt-roll). Pure decoration on top
+   of the existing noir dossier palette — nothing here touches layout
+   or interaction, just makes the console read like an old phosphor
+   monitor. */
+.crt-scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(10, 9, 8, 0) 0px,
+    rgba(10, 9, 8, 0) 2px,
+    rgba(10, 9, 8, 0.22) 3px
+  );
+  mix-blend-mode: multiply;
+  animation: crt-flicker 6s infinite steps(60);
+}
+
+.crt-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+.crt-roll {
+  position: fixed;
+  top: -140px;
+  left: 0;
+  right: 0;
+  height: 140px;
+  z-index: 61;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(232, 225, 207, 0.05), transparent);
+  animation: crt-roll 8s linear infinite;
+}
+
+.glow-text {
+  text-shadow: 0 0 6px currentColor, 0 0 14px currentColor;
+}
+
+.cursor-blink {
+  display: inline-block;
+  color: var(--hunt-accent);
+  animation: crt-blink 1.05s steps(2, start) infinite;
+}
+
+@keyframes crt-roll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(calc(100vh + 140px)); }
+}
+
+@keyframes crt-flicker {
+  0%, 96%, 100% { opacity: 1; }
+  97% { opacity: 0.93; }
+  98% { opacity: 1; }
+  99% { opacity: 0.96; }
+}
+
+@keyframes crt-blink {
+  to { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-scanlines,
+  .crt-roll,
+  .cursor-blink {
+    animation: none;
+  }
+}
