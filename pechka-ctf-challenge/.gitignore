@@ -1,0 +1,5 @@
+# Generated files for the social-engineering challenge
+/web/social-engineering-101/node_modules/
+/web/social-engineering-101/dist/
+/web/social-engineering-101/.vite/
+/web/social-engineering-101/node_modules/.svelte2tsx-language-server-files/
